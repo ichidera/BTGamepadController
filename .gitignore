@@ -1,0 +1,53 @@
+# Android / Gradle
+.gradle/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# IntelliJ / Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+.idea_modules/
+
+# Kotlin / Java
+*.orig
+*.jks
+*.keystore
+*.log
+
+# Generated / local config
+/captures/
+.externalNativeBuild/
+.cxx/
+android-*.hprof
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Python relay helper (if generated files appear)
+__pycache__/
+*.py[cod]
+
+# Gradle caches / wrapper output
+.gradle/
+**/.gradle/
+
+# Security / credentials
+*.properties
+!gradle.properties
+
+# Misc
+*.swp
+*.swo
+*~
