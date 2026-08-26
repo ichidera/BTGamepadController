@@ -63,15 +63,33 @@ It should show up as a controller once paired.
 
 ## 6. Run the PC relay
 
+**Linux:**
 ```bash
 cd pc_relay
 sudo python3 bt_gamepad_relay.py
 ```
+(root is required so `evdev` can read raw input devices.)
+
+**Windows:**
+```powershell
+cd pc_relay
+pip install -r requirements-windows.txt
+python bt_gamepad_relay_windows.py
+```
+No admin rights needed in the common case. This version uses `pynput`
+instead of `evdev` (which is Linux-only) and re-centers your mouse cursor
+each tick to emulate the same relative-delta, spring-return stick — your
+cursor will visibly snap back to the middle of the screen while it runs,
+that's expected. See the docstring at the top of the script for details.
+
+Both scripts speak the same protocol to the same port, so use whichever
+matches your PC's OS.
 
 WASD/E/C/Shift/Ctrl/F/G/H/1/2/3/4 map to gamepad buttons; mouse movement
 drives the analog stick with spring-return-to-center. Edit
-`KEY_BUTTON_MAP` in `bt_gamepad_relay.py` to customize freely — indices
-must stay 0–15 to match the 16-button HID report.
+`KEY_BUTTON_MAP` (`CHAR_BUTTON_MAP`/`SPECIAL_BUTTON_MAP` on Windows) in the
+relay script to customize freely — indices must stay 0–15 to match the
+16-button HID report.
 
 ## Notes
 

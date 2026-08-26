@@ -1,5 +1,25 @@
 # Changelog
 
+## [Unreleased] - 2026-08-26 (2)
+
+### Added
+- **`pc_relay/bt_gamepad_relay_windows.py`** - Windows port of the PC-side relay.
+  - Original `bt_gamepad_relay.py` relies on Linux's `evdev` to read raw input
+    devices, which doesn't exist on Windows. The Windows version uses
+    `pynput` instead for a global keyboard/mouse hook, requires no admin
+    rights in the common case, and needs only `pip install pynput`
+    (see `pc_relay/requirements-windows.txt`).
+  - Same wire protocol, same TCP port/`adb forward` setup, same default key
+    mapping and button indices as the Linux script, so either relay talks
+    to `ControlSocketServer.kt` interchangeably.
+  - Behavioral difference to be aware of: pynput only exposes absolute
+    cursor position, not raw relative deltas like evdev. To emulate the
+    same self-centering analog-stick feel, the Windows script warps the
+    cursor back to the center of the screen after every move event and
+    computes deltas against that center point. Your on-screen cursor will
+    visibly snap back to the middle of the screen repeatedly while the
+    script runs - this is expected, not a bug.
+
 ## [Unreleased] - 2026-08-26
 
 ### Fixed
